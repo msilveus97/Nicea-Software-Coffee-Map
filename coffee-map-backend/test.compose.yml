@@ -11,6 +11,8 @@ services:
       POSTGRES_DB: coffee-map
     ports:
       - 5432:5432
+    volumes:
+      - ../coffee-map-app/public/data:/tmp/geojson
 
   adminer:
     image: adminer

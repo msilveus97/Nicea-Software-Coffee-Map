@@ -2,12 +2,15 @@ package main
 
 import (
 	"coffee-map-rest-api/geospatial"
+	"coffee-map-rest-api/helpers"
 	"coffee-map-rest-api/info"
 
 	"github.com/gin-gonic/gin"
 )
 
 func main() {
+	helpers.ConnectToDatabase()
+
 	router := gin.Default()
 
 	// GeoSpatial Search
@@ -18,7 +21,7 @@ func main() {
 	router.GET("/geospatial/legend/continent/details", geospatial.GetContinentDetails)
 
 	// GeoSpatial Map
-	router.GET("/geospatial/map/", geospatial.GetAllGeoJson)
+	router.GET("/geospatial/map/", geospatial.GetAllGeoJsonControler)
 
 	// Info Region
 	router.GET("/info/region", info.GetRegionInfo)
@@ -32,4 +35,5 @@ func main() {
 	//Info Sources
 	router.GET("/info/sources", info.GetSources)
 
+	router.Run("localhost:8081")
 }
